@@ -36,3 +36,11 @@ Caused by: java.io.IOException: Unable to tunnel through proxy. Proxy returns "H
 	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getInputStream(HttpsURLConnectionImpl.java:223)
 	at org.eclipse.buildship.core.internal.util.gradle.PublishedGradleVersions.downloadVersionInformation(PublishedGradleVersions.java:164)
 	... 4 more
+
+!ENTRY org.eclipse.ui.ide 4 0 2026-12-07 08:39:24.587
+!MESSAGE Problems saving workspace
+
+!ENTRY org.eclipse.ui.ide 2 1 2026-12-07 08:39:24.591
+!MESSAGE Problems occurred while trying to save the state of the workbench.
+!SUBENTRY 1 org.eclipse.core.resources 2 234 2026-12-07 08:39:24.591
+!MESSAGE The project description file (.project) for 'Lab-FSMIO' was missing.  This file contains important information about the project.  A new project description file has been created, but some information about the project may have been lost.
