@@ -390,10 +390,31 @@ public class FSMIO<T1, T2> implements java.io.Serializable{
 	 * @param inputSequence the candidate synchronizing sequence
 	 * @return true iff inputSequence is synchronizing
 	 */
-	public boolean isSynchronizing(List<T1> inputSequence){
-		boolean syn = true;
-		// TO COMPLETE
-		return syn;
+	public boolean isSynchronizing(List<T1> inputSequence) {
+	    State finalState = null;
+
+	    for (State startState : this.states) {
+	        State state = startState;
+
+	        for (T1 input : inputSequence) {
+	            Transition<T1, T2> transition =
+	                getTransition(state, input);
+
+	            if (transition == null) {
+	                return false;
+	            }
+
+	            state = transition.getDest();
+	        }
+
+	        if (finalState == null) {
+	            finalState = state;
+	        } else if (!finalState.equals(state)) {
+	            return false;
+	        }
+	    }
+
+	    return true;
 	}
 	
 	
@@ -406,7 +427,29 @@ public class FSMIO<T1, T2> implements java.io.Serializable{
 	
 	public boolean isDistinguishing(List<T1> inputSequence){
 		boolean dis = true;
-		// TO COMPLETE
+		Set<List<T2>> outputSequences = new HashSet<>();
+		
+		for (State startState : this.states) {
+			State state = startState;
+			List<T2> output = new ArrayList<>();
+			
+			
+			for (T1 input : inputSequence) {
+	            Transition<T1, T2> transition =
+	                getTransition(state, input);
+
+	            if (transition == null) {
+	                return false;
+	            }
+	            output.add(transition.getTag().getOutput());
+	            state = transition.getDest();
+	        }
+			
+			if (!outputSequences.add(output)) {
+	            return false;
+	        }
+		}
+		
 		return dis;
 	}
 	
@@ -422,7 +465,26 @@ public class FSMIO<T1, T2> implements java.io.Serializable{
 	
 	public boolean testFSMOneSequence(FSMIO<T1, T2> iut, List<T1> inputSequence, List<T1> distSequence){
 		boolean res = true;
-		// TO COMPLETE
+		this.reset();
+	    iut.reset();
+
+	    List<T2> expectedOutputs =
+	        this.doTransitionSequence(inputSequence);
+
+	    List<T2> actualOutputs =
+	        iut.doTransitionSequence(inputSequence);
+
+	    if (!expectedOutputs.equals(actualOutputs)) {
+	        return false;
+	    }
+
+	    List<T2> expectedDistOutputs =
+	        this.doTransitionSequence(distSequence);
+
+	    List<T2> actualDistOutputs =
+	        iut.doTransitionSequence(distSequence);
+
+	    res = expectedDistOutputs.equals(actualDistOutputs);
 		return res;
 	}
 	
