@@ -1,0 +1,28 @@
+# Java compiled files
+*.class
+
+# Build directories
+bin/
+target/
+build/
+out/
+
+# Eclipse workspace files
+.metadata/
+.recommenders/
+.externalToolBuilders/
+*.tmp
+*.bak
+*.swp
+
+# Test coverage (JaCoCo / EclEmma)
+*.exec
+*.ec
+coverage/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
